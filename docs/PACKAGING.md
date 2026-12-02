@@ -13,7 +13,7 @@ All names are provisional. Check registry and scope ownership before publishing.
 
 ## Current Python packaging
 
-The root pyproject.toml uses Hatchling, a src layout, Python >=3.12 and no mandatory runtime dependencies. The dev extra includes pytest. Current development version: 0.1.0.dev0.
+The root pyproject.toml uses Hatchling, a src layout, Python >=3.12 and no mandatory runtime dependencies (the LLM client uses only the standard library). The wheel ships a `py.typed` marker. `uv.lock` is committed for reproducible development environments. The dev extra includes pytest. Current development version: 0.1.0.dev0.
 
 ```sh
 uv sync --extra dev

@@ -31,9 +31,9 @@ Use version branches exclusively (`vMAJOR.MINOR.PATCH`). The active branch is `v
 
 | Branch | Planned scope |
 | --- | --- |
-| `v0.1.0` | Package foundation and standalone graph engine |
-| `v0.2.0` | Context ingestion, extraction and entity resolution |
-| `v0.3.0` | Public SDK, CLI and HTML visualization |
+| `v0.1.0` | Simple end-to-end: text → LLM extraction → in-memory graph → JSON → HTML visualization |
+| `v0.2.0` | Better extraction, entity resolution, provenance with source offsets |
+| `v0.3.0` | Graph engine hardening, persistence, CLI |
 | `v0.4.0` | Hybrid retrieval and GraphRAG |
 | `v0.5.0` | Benchmark-driven Rust acceleration |
 | `v0.6.0` | TypeScript visualization package and Studio |
@@ -41,37 +41,32 @@ Use version branches exclusively (`vMAJOR.MINOR.PATCH`). The active branch is `v
 
 Create each new version branch directly from the completed preceding version branch, after review and passing tests. Make the new active version the repository default branch. Keep prior released version branches for maintenance; preserve release commits with tags. Do not pre-create future branches from an unfinished baseline. Use release tags with the same version format only for completed releases. Keep package metadata in sync with the target release, using development versions (e.g. `0.1.0.dev0`) until release readiness. Do not use feature/, restart/ or other descriptive branch names for ordinary release development.
 
-## v0.1.0 — package foundation
+## v0.1.0 — simple end-to-end version
 
-- [x] Define package-first architecture and release boundaries.
-- [x] Add src-layout Python project, importable package and smoke test.
-- [ ] Verify editable installation, wheel/sdist build, and clean-environment import.
+Scope was simplified: get text → graph → visualization working first, then improve.
+
+- [x] Src-layout Python package, no runtime dependencies; editable install, wheel/sdist build and clean-environment import verified.
+- [x] Paragraph-based text chunking.
+- [x] LLM extraction through any OpenAI-compatible API (Groq default), JSON validation, one retry; pluggable extractor callable.
+- [x] In-memory graph: entities merged by normalized name, directed relationships deduplicated by (source, type, target) with merged evidence.
+- [x] Versioned JSON save/load with input validation and round-trip tests.
+- [x] Standalone interactive HTML visualization with evidence panel; untrusted text escaped.
+- [x] Offline tests with fake extractor and mocked HTTP; runnable quickstart example.
+- [ ] Verify extraction against a real LLM with the maintainer's API key.
 - [ ] Choose license and confirm distribution-name availability.
 
-## v0.1.0 — graph engine (no AI)
+## v0.2.0 — extraction quality and provenance
 
-- Define document, chunk, entity, relationship and evidence models with stable identifiers.
-- Build directed, labeled graph CRUD and incoming/outgoing adjacency indexes from scratch.
-- Enforce endpoint integrity, duplicate identity policy and deletion semantics.
-- Implement bounded BFS, neighbor queries and unweighted shortest paths; specify traversal direction.
-- Add versioned JSON import/export with round-trip and malformed-input tests.
-- Store evidence references independently so multiple sources can support one relationship.
-- Define the smallest stable public API; test empty graphs, cycles, self-loops and disconnected components.
+- Document, Chunk and Evidence records with exact source offsets; validate quoted evidence against source text.
+- Structure-aware chunking with overlap.
+- Conservative entity resolution using aliases, types and similarity.
+- Report rejected claims; deduplicate re-ingested documents.
 
-## v0.2.0 — context ingestion
+## v0.3.0 — graph engine and CLI
 
-- Structure-aware chunking with source offsets.
-- Pluggable extraction interface and fake deterministic provider for tests.
-- Validate structured entities, relations and exact supporting source spans.
-- Resolve entities conservatively using aliases, types and configurable similarity.
-- Incrementally build graphs, deduplicate repeated evidence, report rejected claims.
-- Add embedded persistence and documented re-ingestion behavior.
-
-## v0.3.0 — SDK, CLI and visualization
-
-- Document the public SDK, CLI and JSON graph format.
-- Export interactive standalone HTML with source-evidence inspection; treat all ingested text as untrusted data, escape it and avoid injecting raw HTML.
-- Add install and end-to-end examples, CI and package build checks.
+- Incoming/outgoing adjacency indexes, entity/relationship deletion with cascading semantics.
+- BFS/DFS, k-hop subgraphs, shortest paths, connected components (implemented from scratch, complexity documented).
+- Embedded persistence beyond JSON files; CLI; CI and package build checks.
 - Publish a prerelease after licensing and name checks.
 
 ## v0.4.0 — hybrid retrieval
@@ -99,6 +94,6 @@ Create each new version branch directly from the completed preceding version bra
 
 No Neo4j, FAISS, Chroma, existing GraphRAG frameworks or graph algorithm libraries for core implementation. External model APIs, standard storage primitives, packaging utilities and rendering libraries are allowed. Avoid premature distributed systems, a graph query DSL and custom HNSW until basic functionality is verified.
 
-## Definition of done for the next coding session
+## Definition of done for v0.1.0
 
-Implement models and a small manually constructed graph with unit tests, without invoking an LLM or starting a server. Explain each invariant and algorithm before adding the next layer.
+`KnowledgeGraph().ingest(text)` followed by `visualize()` shows a correct graph for a small sample using a real LLM; tests pass offline; package builds and installs cleanly; limitations documented in README.

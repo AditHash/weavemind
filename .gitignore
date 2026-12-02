@@ -17,3 +17,6 @@ target/
 node_modules/
 .coverage
 .DS_Store
+# Output of examples/quickstart.py
+weavemind_graph.json
+weavemind_graph.html

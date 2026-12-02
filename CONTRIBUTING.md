@@ -1,6 +1,6 @@
 # Contributing to WeaveMind
 
-WeaveMind is currently a package scaffold targeting v0.1.0. Read [PLAN.md](PLAN.md) and [AGENTS.md](AGENTS.md) before making changes.
+WeaveMind is in early development targeting v0.1.0. Read [PLAN.md](PLAN.md) and [AGENTS.md](AGENTS.md) before making changes.
 
 ## Local development
 
