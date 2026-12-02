@@ -55,4 +55,14 @@ graph.export("graph.json")
 graph.visualize("graph.html")
 ```
 
-See [PLAN.md](PLAN.md) for the build sequence and [AGENTS.md](AGENTS.md) for engineering constraints. Distribution names are provisional until registry checks and publishing configuration are completed. No package has been published from this restart.
+## Project documentation
+
+- [Roadmap](PLAN.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Packaging and release strategy](docs/PACKAGING.md)
+- [Contributing](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+- [Security policy](SECURITY.md)
+- [Repository engineering instructions](AGENTS.md) and [Claude Code instructions](CLAUDE.md)
+
+Distribution names are provisional until registry checks and publishing configuration are completed. No package has been published from this restart. The project is intended to be open source; a license must be selected before public distribution.
