@@ -36,9 +36,21 @@ class Provider:
 
 
 PROVIDERS: dict[str, Provider] = {
-    "openai": Provider("https://api.openai.com/v1", "OPENAI_API_KEY", "gpt-4.1-mini"),
-    "groq": Provider("https://api.groq.com/openai/v1", "GROQ_API_KEY", "openai/gpt-oss-120b"),
-    "ollama": Provider("http://localhost:11434/v1", None, "llama3.1"),
+    "openai": Provider(
+        base_url="https://api.openai.com/v1",
+        default_model="gpt-4.1-mini",
+        api_key_env="OPENAI_API_KEY",
+    ),
+    "groq": Provider(
+        base_url="https://api.groq.com/openai/v1",
+        default_model="openai/gpt-oss-120b",
+        api_key_env="GROQ_API_KEY",
+    ),
+    "ollama": Provider(
+        base_url="http://localhost:11434/v1",
+        default_model="llama3.1",
+        api_key_env=None,
+    ),
 }
 
 PROMPT = """Extract entities and relationships from the provided text.
