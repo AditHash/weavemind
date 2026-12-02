@@ -10,6 +10,15 @@ Text → extraction → entity resolution → knowledge graph → visualization 
 
 WeaveMind will provide an embedded graph engine, a Python SDK and CLI, optional Rust acceleration, a TypeScript graph renderer, and a self-hosted Studio application. The SDK is the product; the application is a consumer of the SDK.
 
+## Development branch
+
+Active development: [v0.1.0](https://github.com/AditHash/weavemind/tree/v0.1.0). All release-development branches use the `vMAJOR.MINOR.PATCH` naming convention. See [PLAN.md](PLAN.md) for the release sequence.
+
+```sh
+git clone --branch v0.1.0 https://github.com/AditHash/weavemind.git
+cd weavemind
+```
+
 ## Development setup
 
 Requires Python 3.12 or later. With uv:

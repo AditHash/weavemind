@@ -25,14 +25,30 @@ benchmarks/           Reproducible performance comparisons
 examples/             Working usage examples
 ```
 
-## Milestone 0 — package foundation
+## Version-based branching
+
+Use `main` for the stable baseline and `vMAJOR.MINOR.PATCH` for active release development. The active branch is `v0.1.0`.
+
+| Branch | Planned scope |
+| --- | --- |
+| `v0.1.0` | Package foundation and standalone graph engine |
+| `v0.2.0` | Context ingestion, extraction and entity resolution |
+| `v0.3.0` | Public SDK, CLI and HTML visualization |
+| `v0.4.0` | Hybrid retrieval and GraphRAG |
+| `v0.5.0` | Benchmark-driven Rust acceleration |
+| `v0.6.0` | TypeScript visualization package and Studio |
+| `v1.0.0` | First stable release |
+
+Create each new version branch from the completed preceding release on `main`, after review and passing tests. Do not pre-create future branches from an unfinished baseline. Use release tags with the same version format only for completed releases. Keep package metadata in sync with the target release, using development versions (e.g. `0.1.0.dev0`) until release readiness. Do not use feature/, restart/ or other descriptive branch names for ordinary release development.
+
+## v0.1.0 — package foundation
 
 - [x] Define package-first architecture and release boundaries.
 - [x] Add src-layout Python project, importable package and smoke test.
 - [ ] Verify editable installation, wheel/sdist build, and clean-environment import.
 - [ ] Choose license and confirm distribution-name availability.
 
-## Milestone 1 — graph engine (no AI)
+## v0.1.0 — graph engine (no AI)
 
 - Define document, chunk, entity, relationship and evidence models with stable identifiers.
 - Build directed, labeled graph CRUD and incoming/outgoing adjacency indexes from scratch.
@@ -42,7 +58,7 @@ examples/             Working usage examples
 - Store evidence references independently so multiple sources can support one relationship.
 - Define the smallest stable public API; test empty graphs, cycles, self-loops and disconnected components.
 
-## Milestone 2 — context ingestion
+## v0.2.0 — context ingestion
 
 - Structure-aware chunking with source offsets.
 - Pluggable extraction interface and fake deterministic provider for tests.
@@ -51,21 +67,21 @@ examples/             Working usage examples
 - Incrementally build graphs, deduplicate repeated evidence, report rejected claims.
 - Add embedded persistence and documented re-ingestion behavior.
 
-## Milestone 3 — first useful package release
+## v0.3.0 — SDK, CLI and visualization
 
 - Document the public SDK, CLI and JSON graph format.
 - Export interactive standalone HTML with source-evidence inspection; treat all ingested text as untrusted data, escape it and avoid injecting raw HTML.
 - Add install and end-to-end examples, CI and package build checks.
 - Publish a prerelease after licensing and name checks.
 
-## Milestone 4 — hybrid retrieval
+## v0.4.0 — hybrid retrieval
 
 - Implement vector storage and top-k cosine similarity from scratch.
 - Combine bounded graph expansion and vector results, deduplicate context and preserve provenance.
 - Add optional answer generation and evaluate against vector-only retrieval.
 - Measure retrieval quality, latency and memory before claiming improvement.
 
-## Milestone 5 — Rust acceleration
+## v0.5.0 — Rust acceleration
 
 - Profile realistic graphs and vector workloads.
 - Port one measured bottleneck at a time, keeping Python as the correctness reference.
@@ -73,7 +89,7 @@ examples/             Working usage examples
 - Package native wheels for supported platforms; keep a documented pure-Python option where practical.
 - Consider a standalone crate only after its Rust API is useful and stable.
 
-## Milestone 6 — visualization ecosystem
+## v0.6.0 — visualization ecosystem
 
 - Release reusable TypeScript graph rendering components consuming versioned JSON.
 - Build Studio on the SDK and renderer; optional local FastAPI server and Docker distribution.

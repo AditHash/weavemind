@@ -2,6 +2,7 @@
 
 Read PLAN.md before implementing changes. WeaveMind is a reusable library first, an application second.
 
+- Use version-based release branches only (`vMAJOR.MINOR.PATCH`); the active release branch is `v0.1.0`. Keep `main` stable and create subsequent branches only after the previous release is ready. Do not create descriptive feature or restart branches.
 - Work incrementally: implement and test one subsystem at a time. Explain its algorithm, invariants and complexity; do not hide core mechanics behind third-party graph or vector libraries.
 - The core SDK must not import FastAPI, frontend code, or require a model API key for ordinary graph operations.
 - Preserve source provenance and distinguish extracted claims from verified facts. Validate untrusted input and fail clearly.
