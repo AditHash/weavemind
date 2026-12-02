@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "weavemind"
+version = "0.1.0.dev0"
+description = "Package-first, evidence-backed knowledge graph toolkit"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/weavemind"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

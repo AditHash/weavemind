@@ -1,51 +1,49 @@
-# WeaveX
+# WeaveMind
 
-**From-scratch knowledge graph + hybrid RAG engine.**
+An open-source, package-first toolkit for transforming unstructured context into evidence-backed knowledge graphs.
 
-> Weaving unstructured knowledge into an intelligent, queryable graph.
+**Status:** development restart; package scaffold only. The original Python prototype is preserved in the repository history and on the main branch at the time of this restart.
 
-Takes plain unstructured text and turns it into an interconnected, evidence-backed
-knowledge graph — then uses that graph together with vector retrieval to answer
-questions with traceable provenance. The graph engine and vector engine are built
-from scratch (no Neo4j, no FAISS/Chroma/Pinecone, no GraphRAG framework); an LLM
-is used only for extraction and answer generation.
+## Vision
 
-```text
-Plain Text
-    ↓
-Intelligent Chunking
-    ↓
-Semantic Extraction
-    ↓
-Entity Resolution
-    ↓
-Knowledge Graph
-    ↓
-Graph + Vector Retrieval
-    ↓
-Hybrid RAG
-    ↓
-Grounded Answer
+Text → extraction → entity resolution → knowledge graph → visualization → retrieval.
+
+WeaveMind will provide an embedded graph engine, a Python SDK and CLI, optional Rust acceleration, a TypeScript graph renderer, and a self-hosted Studio application. The SDK is the product; the application is a consumer of the SDK.
+
+## Development setup
+
+Requires Python 3.12 or later. With uv:
+
+```sh
+uv sync --extra dev
+uv run pytest
+uv build
 ```
 
-See [CLAUDE.md](CLAUDE.md) / [PLAN.md](PLAN.md) for the full spec and build order.
+Or with pip:
 
-## Repository layout
-
-```text
-weavex/
-├── backend/
-├── frontend/
-├── tests/
-├── evaluation/
-├── data/
-├── scripts/
-├── docs/
-├── README.md
-└── PLAN.md
+```sh
+python -m pip install -e ".[dev]"
+python -m pytest
 ```
 
-## Status
+Current smoke test:
 
-`backend/` scaffolded (uv + FastAPI). Core engine (graph, extraction, entity
-resolution) not yet built — see current milestone in PLAN.md.
+```python
+import weavemind
+
+print(weavemind.__version__)
+```
+
+The eventual developer interface (design target, not implemented):
+
+```python
+from weavemind import KnowledgeGraph
+
+graph = KnowledgeGraph(extractor=my_extractor)
+graph.ingest("FastAPI uses Pydantic for validation.")
+graph.export("graph.json")
+graph.visualize("graph.html")
+```
+
+See [PLAN.md](PLAN.md) for the build sequence and [AGENTS.md](AGENTS.md) for engineering constraints. Distribution names are provisional until registry checks and publishing configuration are completed. No package has been published from this restart.

@@ -1,18 +1,19 @@
-# Windows alternate-data-stream marker files (from downloaded/copied files)
-*Zone.Identifier
-
-# Python
 __pycache__/
-*.pyc
-.pytest_cache/
+*.py[cod]
 .venv/
-.venv-win/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
 *.egg-info/
-
-# Data
+.env
+.env.*
+!.env.example
 *.db
-data/
-
-# Editors
-.vscode/
-.idea/
+*.sqlite
+*.sqlite3
+target/
+node_modules/
+.coverage
+.DS_Store
