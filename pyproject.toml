@@ -8,7 +8,7 @@ version = "0.1.0.dev0"
 description = "Package-first, evidence-backed knowledge graph toolkit"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["pydantic>=2.7"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

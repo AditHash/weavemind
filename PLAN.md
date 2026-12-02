@@ -45,13 +45,18 @@ Create each new version branch directly from the completed preceding version bra
 
 Scope was simplified: get text → graph → visualization working first, then improve.
 
-- [x] Src-layout Python package, no runtime dependencies; editable install, wheel/sdist build and clean-environment import verified.
-- [x] Paragraph-based text chunking.
-- [x] LLM extraction through any OpenAI-compatible API (Groq default), JSON validation, one retry; pluggable extractor callable.
-- [x] In-memory graph: entities merged by normalized name, directed relationships deduplicated by (source, type, target) with merged evidence.
-- [x] Versioned JSON save/load with input validation and round-trip tests.
-- [x] Standalone interactive HTML visualization with evidence panel; untrusted text escaped.
-- [x] Offline tests with fake extractor and mocked HTTP; runnable quickstart example.
+Pipeline: text → LLM extraction → validation → entity resolution → graph → JSON → HTML.
+
+- [x] Package setup: src layout, Pydantic only runtime dependency; editable install, wheel/sdist build and clean-environment import verified.
+- [x] Data models: Pydantic schemas for LLM output; Entity/Relationship graph records with aliases and evidence.
+- [x] Graph engine: hash-map storage, outgoing/incoming adjacency lists of relationship ids, one-hop queries by direction.
+- [x] LLM extraction: OpenAI-compatible client (openai, groq, ollama presets), one retry on bad JSON, pluggable extractor callable.
+- [x] Validation: per-item schema checks, endpoint existence, evidence present in source text; rejections reported.
+- [x] Entity resolution: normalized name + type identity, aliases preserved.
+- [x] Integration: `KnowledgeGraph` orchestrates ingest, manual construction, export/load, visualize.
+- [x] Visualization: self-contained offline HTML with bundled Cytoscape.js, evidence panel and search.
+- [x] Testing: offline suite with fake extractor and mocked HTTP; runnable quickstart example.
+- [x] Packaging: wheel and sdist build and install in clean environments.
 - [ ] Verify extraction against a real LLM with the maintainer's API key.
 - [ ] Choose license and confirm distribution-name availability.
 

@@ -1,45 +1,63 @@
 """WeaveMind quickstart: text in, knowledge graph out, interactive visualization.
 
-Run with an LLM (any OpenAI-compatible API; Groq by default):
+With an LLM (OpenAI by default; use --provider groq or --provider ollama for others):
 
-    export WEAVEMIND_API_KEY=...
+    export OPENAI_API_KEY=...
     python examples/quickstart.py
 
-Without WEAVEMIND_API_KEY the example builds the same graph by hand, so it
-also works offline. Pass --no-browser to skip opening the browser.
+Without an API key for the chosen provider the example builds the same graph
+by hand, so it also runs offline. Pass --no-browser to skip opening the browser.
 """
 
+import argparse
 import os
-import sys
 
-from weavemind import KnowledgeGraph
+from weavemind import PROVIDERS, KnowledgeGraph
 
-TEXT = """Python is a programming language.
-FastAPI is built using Python.
-FastAPI uses Pydantic for validation."""
+TEXT = (
+    "Alice works at Google. Google develops Gemini. Gemini is an artificial intelligence model. "
+    "Bob also works at Google. Alice and Bob collaborate on Gemini."
+)
 
 
-def build_graph() -> KnowledgeGraph:
-    kg = KnowledgeGraph()
-    if os.environ.get("WEAVEMIND_API_KEY"):
-        print(kg.ingest(TEXT))
-    else:
-        print("WEAVEMIND_API_KEY not set; building the graph manually.")
-        python = kg.add_entity("Python", "ProgrammingLanguage")
-        fastapi = kg.add_entity("FastAPI", "Framework")
-        pydantic = kg.add_entity("Pydantic", "Library")
-        kg.add_relationship(fastapi, python, "BUILT_WITH", "FastAPI is built using Python.")
-        kg.add_relationship(fastapi, pydantic, "USES", "FastAPI uses Pydantic for validation.")
-    return kg
+def build_manually(kg: KnowledgeGraph) -> None:
+    alice = kg.add_entity("Alice", "Person")
+    bob = kg.add_entity("Bob", "Person")
+    google = kg.add_entity("Google", "Organization")
+    gemini = kg.add_entity("Gemini", "Product")
+    model = kg.add_entity("artificial intelligence model", "Concept")
+    kg.add_relationship(alice, google, "WORKS_AT", "Alice works at Google.")
+    kg.add_relationship(bob, google, "WORKS_AT", "Bob also works at Google.")
+    kg.add_relationship(google, gemini, "DEVELOPS", "Google develops Gemini.")
+    kg.add_relationship(gemini, model, "IS_A", "Gemini is an artificial intelligence model.")
+    kg.add_relationship(alice, gemini, "COLLABORATES_ON", "Alice and Bob collaborate on Gemini.")
+    kg.add_relationship(bob, gemini, "COLLABORATES_ON", "Alice and Bob collaborate on Gemini.")
 
 
 def main() -> None:
-    kg = build_graph()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--provider", default="openai", choices=sorted(PROVIDERS))
+    parser.add_argument("--model")
+    parser.add_argument("--no-browser", action="store_true")
+    args = parser.parse_args()
+
+    kg = KnowledgeGraph(provider=args.provider, model=args.model)
+    key_env = PROVIDERS[args.provider].api_key_env
+    if key_env is None or os.environ.get(key_env):
+        result = kg.ingest(TEXT)
+        print(f"Ingested {result.chunks} chunk(s): +{result.entities_added} entities, "
+              f"+{result.relationships_added} relationships")
+        for rejection in result.rejected:
+            print(f"  rejected {rejection.kind}: {rejection.reason}")
+    else:
+        print(f"{key_env} not set; building the graph manually.")
+        build_manually(kg)
+
     print(kg)
     for rel in kg.relationships.values():
-        print(f"  {rel.source} -[{rel.type}]-> {rel.target}  evidence={rel.evidence}")
-    print("Saved:", kg.save("weavemind_graph.json"))
-    print("Visualization:", kg.visualize(open_browser="--no-browser" not in sys.argv))
+        print(f"  {rel.source} -[{rel.type}]-> {rel.target}")
+    print("JSON:", kg.export("weavemind_graph.json"))
+    print("HTML:", kg.visualize(open_browser=not args.no_browser))
 
 
 if __name__ == "__main__":

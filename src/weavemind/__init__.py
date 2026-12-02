@@ -2,26 +2,23 @@
 
 from importlib.metadata import version
 
-from weavemind.extraction import (
-    ExtractedEntity,
-    ExtractedRelationship,
-    Extraction,
-    ExtractionError,
-    LLMExtractor,
-)
-from weavemind.graph import Entity, IngestResult, KnowledgeGraph, Relationship
+from weavemind.client import IngestResult, KnowledgeGraph
+from weavemind.extractor import PROVIDERS, LLMExtractor
+from weavemind.graph import Graph
+from weavemind.models import Entity, Relationship
+from weavemind.validator import ExtractionError, Rejection
 
 __version__ = version("weavemind")
 
 __all__ = [
+    "PROVIDERS",
     "Entity",
-    "ExtractedEntity",
-    "ExtractedRelationship",
-    "Extraction",
     "ExtractionError",
+    "Graph",
     "IngestResult",
     "KnowledgeGraph",
     "LLMExtractor",
+    "Rejection",
     "Relationship",
     "__version__",
 ]
