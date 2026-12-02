@@ -2,7 +2,7 @@
 
 An open-source, package-first toolkit for transforming unstructured context into evidence-backed knowledge graphs.
 
-**Status:** development restart; package scaffold only. The original Python prototype is preserved in the repository history and on the main branch at the time of this restart.
+**Status:** development restart; package scaffold only. The original Python prototype is preserved in the repository history (commit ac06c30).
 
 ## Vision
 
@@ -12,7 +12,7 @@ WeaveMind will provide an embedded graph engine, a Python SDK and CLI, optional 
 
 ## Development branch
 
-Active development: [v0.1.0](https://github.com/AditHash/weavemind/tree/v0.1.0). All release-development branches use the `vMAJOR.MINOR.PATCH` naming convention. See [PLAN.md](PLAN.md) for the release sequence.
+Active development: [v0.1.0](https://github.com/AditHash/weavemind/tree/v0.1.0). We use version branches exclusively (`vMAJOR.MINOR.PATCH`), with no permanent unversioned development branch. The intended default branch is the active version. See [PLAN.md](PLAN.md) for the release sequence.
 
 ```sh
 git clone --branch v0.1.0 https://github.com/AditHash/weavemind.git

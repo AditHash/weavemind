@@ -27,7 +27,7 @@ examples/             Working usage examples
 
 ## Version-based branching
 
-Use `main` for the stable baseline and `vMAJOR.MINOR.PATCH` for active release development. The active branch is `v0.1.0`.
+Use version branches exclusively (`vMAJOR.MINOR.PATCH`). The active branch is `v0.1.0`. The active version should also be the repository default branch. There is no permanent `main` branch in the intended workflow.
 
 | Branch | Planned scope |
 | --- | --- |
@@ -39,7 +39,7 @@ Use `main` for the stable baseline and `vMAJOR.MINOR.PATCH` for active release d
 | `v0.6.0` | TypeScript visualization package and Studio |
 | `v1.0.0` | First stable release |
 
-Create each new version branch from the completed preceding release on `main`, after review and passing tests. Do not pre-create future branches from an unfinished baseline. Use release tags with the same version format only for completed releases. Keep package metadata in sync with the target release, using development versions (e.g. `0.1.0.dev0`) until release readiness. Do not use feature/, restart/ or other descriptive branch names for ordinary release development.
+Create each new version branch directly from the completed preceding version branch, after review and passing tests. Make the new active version the repository default branch. Keep prior released version branches for maintenance; preserve release commits with tags. Do not pre-create future branches from an unfinished baseline. Use release tags with the same version format only for completed releases. Keep package metadata in sync with the target release, using development versions (e.g. `0.1.0.dev0`) until release readiness. Do not use feature/, restart/ or other descriptive branch names for ordinary release development.
 
 ## v0.1.0 — package foundation
 
